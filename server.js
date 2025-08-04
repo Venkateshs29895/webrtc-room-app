@@ -6,6 +6,7 @@ const app = express();
 const server = http.createServer(app);
 const io = socketIO(server);
 
+// ✅ This serves the public folder (important!)
 app.use(express.static('public'));
 
 io.on('connection', (socket) => {
@@ -17,8 +18,14 @@ io.on('connection', (socket) => {
   socket.on('signal', (data) => {
     socket.to(data.room).emit('signal', data.signal);
   });
+
+  socket.on('leave', (room) => {
+    socket.leave(room);
+  });
 });
 
-server.listen(3000, () => {
-  console.log('Server running at http://localhost:3000');
+// ✅ Use Render's port
+const PORT = process.env.PORT || 3000;
+server.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });
