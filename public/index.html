@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>WebRTC Video Call</title>
+  <style>
+    video { width: 300px; margin: 10px; border: 1px solid #333; }
+    #controls { margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h2>WebRTC Video Chat</h2>
+
+  <video id="localVideo" autoplay muted></video>
+  <video id="remoteVideo" autoplay></video>
+
+  <div id="controls">
+    <button id="joinBtn">Join Call</button>
+    <button id="leaveBtn" disabled>Leave Call</button>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
